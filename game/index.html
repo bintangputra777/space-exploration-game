@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARALLAX: The Unwritten Sky — triangulate hidden worlds to draw the map yourself</title>
+<meta name="description" content="A space exploration game about parallax triangulation: scan mystery signals from different vantage points, cross the bearings, and reveal hidden worlds to complete the star atlas.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">◎</div>
+    <div>
+      <h1>PARALLAX</h1>
+      <div class="subtitle">The Unwritten Sky — the universe is not empty. The map is.</div>
+    </div>
+  </div>
+  <div class="resources" aria-label="Ship resources">
+    <div class="res"><span class="res-label">⛽ Fuel</span><strong id="res-fuel">12 / 12</strong>
+      <div class="fuel-track"><div id="res-fuel-bar"></div></div></div>
+    <div class="res"><span class="res-label">🔬 Research</span><strong id="res-research">0</strong></div>
+    <div class="res"><span class="res-label">⬢ Alloy</span><strong id="res-alloy">0</strong></div>
+    <div class="res"><span class="res-label">✦ Atlas</span><strong id="res-atlas">1 / 12 charted</strong></div>
+    <div class="res"><span class="res-label">🏺 Artifacts</span><strong id="res-artifacts">0</strong></div>
+  </div>
+  <div class="top-actions">
+    <span id="ship-pos" class="ship-pos">The Wayfarer — Relay Zero</span>
+    <button id="mute-btn" class="act small">🔊 Sound on</button>
+    <button id="reset-btn" class="act small">↺ Restart</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="map-wrap">
+    <canvas id="map" aria-label="Star chart"></canvas>
+    <div id="toasts" aria-live="polite"></div>
+    <div id="end-panel" hidden>
+      <h2>✦ Atlas Complete</h2>
+      <p>The Terminus Gate opens. Twelve worlds charted, three hidden worlds triangulated, one erased sky written again — by you.</p>
+      <div id="end-stats" class="end-stats"></div>
+      <div class="end-btns">
+        <button id="end-again" class="act primary">↺ New expedition</button>
+        <button id="end-atlas" class="act">View final atlas</button>
+      </div>
+    </div>
+  </section>
+  <aside class="side">
+    <div id="card" class="card"></div>
+    <div class="howto-mini">
+      <strong>How triangulation works:</strong> at an observation point, <em>Scan</em> records a bearing cone toward a hidden world.
+      Jump to a different observation point and scan again — where the cones cross, the world appears.
+      Keyboard: arrows select · Enter jump/open · S scan · I investigate · L log · Esc back.
+    </div>
+  </aside>
+</main>
+
+<nav id="actions" class="actions" aria-label="Main actions"></nav>
+
+<section id="panel-log" class="panel" hidden>
+  <div class="panel-head"><h2>☰ Discovery Log — one connected story</h2><button class="act small" data-close>Close ✕</button></div>
+  <div id="log-list" class="panel-body"></div>
+</section>
+
+<section id="panel-upgrades" class="panel" hidden>
+  <div class="panel-head"><h2>⚙ Upgrade Workshop — Relay Zero</h2><button class="act small" data-close>Close ✕</button></div>
+  <div class="panel-body">
+    <p class="panel-note">Every upgrade visibly changes what the Wayfarer can do. Install them at Relay Zero's workshop (you can review them here anywhere).</p>
+    <div id="upgrade-list"></div>
+  </div>
+</section>
+
+<section id="panel-medals" class="panel" hidden>
+  <div class="panel-head"><h2>🏅 Medals & Upgrades</h2><button class="act small" data-close>Close ✕</button></div>
+  <div class="panel-body">
+    <h3 class="panel-sub">Medals</h3>
+    <div id="medal-list"></div>
+    <h3 class="panel-sub">Ship upgrades</h3>
+    <div id="upgrade-list-2"></div>
+  </div>
+</section>
+
+<section id="panel-help" class="panel" hidden>
+  <div class="panel-head"><h2>? How to play PARALLAX</h2><button class="act small" data-close>Close ✕</button></div>
+  <div class="panel-body help">
+    <p><strong>Goal:</strong> complete the star atlas — chart all 12 destinations across 3 systems, reveal the 3 hidden worlds, and open the Terminus Gate.</p>
+    <ol>
+      <li><strong>Navigate:</strong> click a destination (or use arrow keys), then Jump. Jumps cost 2–4 fuel; The Broken Crown adds +2 hazard fuel. Relay Zero refuels for free.</li>
+      <li><strong>Triangulate:</strong> hidden worlds are invisible until you find them. At observation points (Kepler's Wake, Listener IX, Emberfall, Ashlight, Nacre, Hollow Sun, survey buoys), Scan (1 fuel) to record a bearing cone. Scan from two different vantages and the crossing cones reveal the world.</li>
+      <li><strong>Investigate:</strong> open the local map at each destination and investigate its sites for Fuel, Research, Alloy, artifacts — and the next chapter of the discovery log.</li>
+      <li><strong>Upgrade:</strong> spend Research + Alloy at Relay Zero. Ion Drive cuts jump costs, Fuel Cells raise capacity to 18, the Deep-Spectrum Array narrows scan cones, Thermal Plating tames Emberfall, the Salvage Drone boosts debris alloy, and the Meridian Decoder opens Terminus.</li>
+      <li><strong>Never stranded:</strong> if the Wayfarer cannot move, a recovery tug tows it to Relay Zero for −15 Research. No soft-locks — but the Fuel Whisperer medal is lost for that system.</li>
+    </ol>
+    <p><strong>Controls:</strong> mouse click selects and investigates · double-click jumps · arrows cycle targets · Enter jump/open · S scan · I investigate · L log · M mute · Esc back/close.</p>
+    <p>Progress saves automatically in your browser. The game runs fully offline from these files.</p>
+  </div>
+</section>
+
+<footer class="foot">PARALLAX: The Unwritten Sky · Survey ship <em>The Wayfarer</em> · 3 systems · 12 destinations · 3 hidden worlds · Built for make.fun's “Make the best space exploration game” bounty.</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
